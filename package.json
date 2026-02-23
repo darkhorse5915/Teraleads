@@ -1,0 +1,18 @@
+{
+  "name": "teraleads-patient-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered patient assistant dashboard for dental clinic",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install && cd ../ai-service && pip install -r requirements.txt",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "ai-service": "cd ai-service && python app.py",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\" \"npm run ai-service\"",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
